@@ -35,9 +35,10 @@ export function hiddenFromGoogle(slug: string, locale = "en") {
   return !(brand === "chatgpt" && locale === "en");
 }
 
-/** Robots metadata for a tool page: open to all, with the Google-only exception above. */
-export function toolRobots(slug: string, locale = "en") {
-  return hiddenFromGoogle(slug, locale)
-    ? { index: true, follow: true, googleBot: { index: false, follow: true } }
-    : { index: true, follow: true };
+/**
+ * Robots metadata for a tool page: open to every crawler, Google included.
+ * The Google-only noindex on brand variants (74f3a8a, 2026-11-26) was lifted on 2026-12-07.
+ */
+export function toolRobots(_slug: string, _locale = "en") {
+  return { index: true, follow: true };
 }
